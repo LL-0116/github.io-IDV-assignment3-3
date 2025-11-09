@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>维恩图交互演示</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#8a4fff',
+                        secondary: '#ffd166',
+                        tertiary: '#d4a373',
+                        dark: '#333333',
+                        light: '#f8f9fa'
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .venn-section {
+                cursor: pointer;
+                transition: all 0.3s ease;
+                opacity: 0;
+            }
+            .venn-section:hover {
+                filter: brightness(1.2);
+                transform: scale(1.03);
+            }
+            .pulse {
+                animation: pulse 2s infinite;
+            }
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.08); }
+                100% { transform: scale(1); }
+            }
+            .fade-in {
+                animation: fadeIn 0.5s ease-in-out;
+            }
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            /* 飞入动画 */
+            .fly-in-left {
+                animation: flyInLeft 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            }
+            .fly-in-top {
+                animation: flyInTop 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            }
+            .fly-in-right {
+                animation: flyInRight 1s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+            }
+            .fade-in-delayed {
+                animation: fadeIn 0.8s ease-out forwards;
+            }
+            
+            @keyframes flyInLeft {
+                from {
+                    opacity: 0;
+                    transform: translate(-200px, 50px) scale(0.5);
+                }
+                to {
+                    opacity: 1;
+                    transform: translate(0, 0) scale(1);
+                }
+            }
+            
+            @keyframes flyInTop {
+                from {
+                    opacity: 0;
+                    transform: translate(0, -200px) scale(0.5);
+                }
+                to {
+                    opacity: 1;
+                    transform: translate(0, 0) scale(1);
+                }
+            }
+            
+            @keyframes flyInRight {
+                from {
+                    opacity: 0;
+                    transform: translate(200px, 50px) scale(0.5);
+                }
+                to {
+                    opacity: 1;
+                    transform: translate(0, 0) scale(1);
+                }
+            }
+            
+            /* 延迟动画 */
+            .delay-300 { animation-delay: 0.3s; }
+            .delay-600 { animation-delay: 0.6s; }
+            .delay-900 { animation-delay: 0.9s; }
+            .delay-1200 { animation-delay: 1.2s; }
+            .delay-1500 { animation-delay: 1.5s; }
+        }
+    </style>
+</head>
+<body class="bg-light min-h-screen flex flex-col items-center justify-center p-4">
+    <div class="bg-white rounded-xl shadow-lg p-8 fade-in w-full max-w-4xl">
+        <!-- 韦恩图部分 -->
+        <div class="relative w-full max-w-2xl aspect-square mx-auto">
+            <!-- SVG维恩图 -->
+            <svg viewBox="0 0 500 400" class="w-full h-full">
+                <!-- 定义渐变 -->
+                <defs>
+                    <!-- 圆I渐变 (Delete) -->
+                    <linearGradient id="gradI" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#8a4fff" stop-opacity="0.7" />
+                        <stop offset="100%" stop-color="#8a4fff" stop-opacity="0.4" />
+                    </linearGradient>
+                    
+                    <!-- 圆II渐变 (Replace) -->
+                    <linearGradient id="gradII" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#d4a373" stop-opacity="0.7" />
+                        <stop offset="100%" stop-color="#d4a373" stop-opacity="0.4" />
+                    </linearGradient>
+                    
+                    <!-- 圆III渐变 (Rewrite) -->
+                    <linearGradient id="gradIII" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" stop-color="#ffd166" stop-opacity="0.7" />
+                        <stop offset="100%" stop-color="#ffd166" stop-opacity="0.4" />
+                    </linearGradient>
+                </defs>
+                
+                <!-- 三个圆的背景 -->
+                <circle cx="150" cy="200" r="130" fill="url(#gradI)" class="venn-section fly-in-left" data-section="I" />
+                <circle cx="300" cy="150" r="130" fill="url(#gradII)" class="venn-section fly-in-top delay-300" data-section="II" />
+                <circle cx="300" cy="250" r="130" fill="url(#gradIII)" class="venn-section fly-in-right delay-600" data-section="III" />
+                
+                <!-- 区域标签 -->
+                <text x="80" y="200" font-family="Arial" font-size="28" font-weight="bold" text-anchor="middle" fill="white" class="venn-section fade-in-delayed delay-300">I</text>
+                <text x="300" y="70" font-family="Arial" font-size="28" font-weight="bold" text-anchor="middle" fill="white" class="venn-section fade-in-delayed delay-600">II</text>
+                <text x="370" y="290" font-family="Arial" font-size="28" font-weight="bold" text-anchor="middle" fill="white" class="venn-section fade-in-delayed delay-900">III</text>
+                <text x="210" y="140" font-family="Arial" font-size="22" font-weight="bold" text-anchor="middle" fill="white" class="venn-section fade-in-delayed delay-1200">IV</text>
+                <text x="300" y="170" font-family="Arial" font-size="22" font-weight="bold" text-anchor="middle" fill="white" class="venn-section fade-in-delayed delay-1200">V</text>
+                <!-- 调整VI的位置到左下（x减小，y增大） -->
+                <text x="200" y="260" font-family="Arial" font-size="22" font-weight="bold" text-anchor="middle" fill="white" class="venn-section fade-in-delayed delay-1200">VI</text>
+                <text x="240" y="190" font-family="Arial" font-size="20" font-weight="bold" text-anchor="middle" fill="white" class="venn-section fade-in-delayed delay-1500">VII</text>
+            </svg>
+            
+            <!-- 概念标签 -->
+            <div class="absolute -top-10 left-1/2 transform -translate-x-1/2 text-xl font-bold text-tertiary">Replace</div>
+            <div class="absolute -left-16 top-1/2 transform -translate-y-1/2 text-xl font-bold text-primary">Delete</div>
+            <div class="absolute -right-20 top-1/2 transform -translate-y-1/2 text-xl font-bold text-secondary">Rewrite</div>
+        </div>
+        
+        <!-- 新增文档内容部分 -->
+        <div class="mt-12 border-t border-gray-200 pt-8">
+            <h2 class="text-2xl font-bold text-dark mb-6">Venn Diagram Revision Instructions</h2>
+            <div class="space-y-4 text-gray-700">
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <h3 class="font-bold text-primary">1. Initial Request</h3>
+                    <p>I sent a sample image to the AI with the instruction: Present it in HTML format and add some simple interactive effects.</p>
+                </div>
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <h3 class="font-bold text-primary">2. First Revision</h3>
+                    <p>The AI generated many pages with effects, but failed to properly create the most crucial Venn diagram. So I input the instruction: No text explanation needed. Just fully represent the elements in the image, along with hover effects and transition animations.</p>
+                </div>
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <h3 class="font-bold text-primary">3. Second Revision</h3>
+                    <p>The AI-generated page had inappropriate effects, and the Venn diagram was still incorrectly displayed. Therefore, I gave more detailed instructions: Add a gradual appearance effect for patterns or text, remove the animation effect of the yellow circle, and regenerate the Venn diagram as the overlapping parts of the large circles are unreasonably designed.</p>
+                </div>
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <h3 class="font-bold text-primary">4. Adding Labels</h3>
+                    <p>After detailed revisions, the Venn diagram became correct but lacked labels. So I sent the instruction: Mark the overlapping parts of the three large circles with IV, V, and VI respectively.</p>
+                </div>
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <h3 class="font-bold text-primary">5. Adjusting Display and Effects</h3>
+                    <p>The circles in the diagram were not fully displayed, and additional effects were needed. Thus, I input the instruction: Enlarge the screen a bit to fully show the three large circles, and add a direct fly-in effect for the three circles.</p>
+                </div>
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <h3 class="font-bold text-primary">6. Correcting Label Positions</h3>
+                    <p>The details in the Venn diagram were still not accurate enough, so I asked the AI to make revisions with the instruction: The position of VI is marked incorrectly—it should be in the overlapping area of the yellow and purple circles. Move III down a bit and do not place it in the overlapping area. Remove the small circle under VII, but keep VII's position unchanged.</p>
+                </div>
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <h3 class="font-bold text-primary">7. Final Adjustments</h3>
+                    <p>Finally, some further detailed revisions were needed. The instruction was: Move VI down a bit to the overlapping area of the large purple and yellow circles, and move IV up a bit.</p>
+                </div>
+            </div>
+            
+            <!-- 新增图片展示区域 -->
+            <div class="mt-10 space-y-12">
+                <!-- 第一张图片 -->
+                <div class="flex items-start gap-6">
+                    <div class="text-4xl font-bold text-primary min-w-[40px]">1</div>
+                    <div class="flex-1">
+                        <img src="venn-image-1.png" 
+                             alt="维恩图示例1" 
+                             class="rounded-lg shadow-md w-full max-w-lg mx-auto hover:shadow-lg transition-shadow duration-300">
+                    </div>
+                </div>
+                
+                <!-- 第二张图片 -->
+                <div class="flex items-start gap-6">
+                    <div class="text-4xl font-bold text-primary min-w-[40px]">2</div>
+                    <div class="flex-1">
+                        <img src="venn-image-2.png" 
+                             alt="维恩图示例2" 
+                             class="rounded-lg shadow-md w-full max-w-lg mx-auto hover:shadow-lg transition-shadow duration-300">
+                    </div>
+                </div>
+                
+                <!-- 第三张图片 -->
+                <div class="flex items-start gap-6">
+                    <div class="text-4xl font-bold text-primary min-w-[40px]">3</div>
+                    <div class="flex-1">
+                        <img src="venn-image-3.png" 
+                             alt="维恩图示例3" 
+                             class="rounded-lg shadow-md w-full max-w-lg mx-auto hover:shadow-lg transition-shadow duration-300">
+                    </div>
+                </div>
+                
+                <!-- 第四张图片 -->
+                <div class="flex items-start gap-6">
+                    <div class="text-4xl font-bold text-primary min-w-[40px]">4</div>
+                    <div class="flex-1">
+                        <img src="venn-image-4.png" 
+                             alt="维恩图示例4" 
+                             class="rounded-lg shadow-md w-full max-w-lg mx-auto hover:shadow-lg transition-shadow duration-300">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 等待DOM加载完成
+        document.addEventListener('DOMContentLoaded', function() {
+            // 获取所有维恩图区域
+            const vennSections = document.querySelectorAll('.venn-section');
+            
+            // 为每个维恩图区域添加事件监听器
+            vennSections.forEach(section => {
+                // 鼠标悬停事件 - 进入效果
+                section.addEventListener('mouseenter', function() {
+                    this.style.filter = 'brightness(1.3)';
+                    this.style.transform = 'scale(1.05)';
+                    
+                    // 为非黄色圆圈添加脉冲效果
+                    if (this.getAttribute('data-section') !== "III") {
+                        this.classList.add('pulse');
+                    }
+                });
+                
+                // 鼠标离开事件 - 恢复效果
+                section.addEventListener('mouseleave', function() {
+                    this.style.filter = 'brightness(1)';
+                    this.style.transform = 'scale(1)';
+                    this.classList.remove('pulse');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
